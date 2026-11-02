@@ -12,9 +12,9 @@ test.describe("Auto Quote and Bind", () => {
   test("completes the Auto Quote flow for each Excel data row", async ({ page }, testInfo) => {
     const testDataRows = await loadAutoQuoteTestData();
     const projectUse = testInfo.project.use as typeof testInfo.project.use & {
-      "auto-quote-qa": string;
+      autoQuoteUrl: string;
     };
-    const quoteUrl = projectUse["auto-quote-qa"];
+    const quoteUrl = projectUse.autoQuoteUrl;
     const applicantPage = new AutoQuoteApplicantPage(page);
     const addressPage = new AutoQuoteAddressPage(page);
     const vehiclePage = new AutoQuoteVehiclePage(page);
@@ -32,7 +32,7 @@ test.describe("Auto Quote and Bind", () => {
         await driverDetailsPage.completeDriverDetails();
         await telematicsPage.continueToDiscounts();
         await discountsPage.completeDiscountQuestions();
-        await coveragePage.verifyPreQuoteSummary();
+        await coveragePage.verifyPreQuoteSummary(data);
       });
     }
   });

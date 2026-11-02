@@ -12,6 +12,13 @@ export default class AutoQuoteDiscountsPage extends AutoQuoteBasePage {
 
   async completeDiscountQuestions() {
     await this.waitForScreenReady(this.page.getByRole("heading", { name: "You may be eligible for" }));
+    const membershipYear = this.page.getByRole("combobox", {
+      name: "What year did you become a AAA Member?",
+      exact: true,
+    });
+    await expect(membershipYear).toContainText(/\d{4}/);
+    await this.page.locator("#isAAALifeInsurance").uncheck({ force: true });
+    await expect(this.page.locator("#isAAALifeInsurance")).not.toBeChecked();
     await expect(this.page.getByText("Do you own a home, condo or")).toBeVisible();
     await this.clickAfterLoading(this.page.getByText("Home", { exact: true }));
     await expect(this.page.locator("#isHome")).toBeChecked();

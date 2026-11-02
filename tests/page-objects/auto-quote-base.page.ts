@@ -21,7 +21,7 @@ export default class AutoQuoteBasePage {
       .locator(LOADING_INDICATOR_SELECTOR)
       .filter({ visible: true })
       .first();
-    await expect(visibleLoadingIndicator).toBeHidden({ timeout: 30_000 });
+    await visibleLoadingIndicator.waitFor({ state: "hidden", timeout: 30_000 });
   }
 
   protected async waitForScreenReady(screenLocator: Locator, timeout = 30_000) {

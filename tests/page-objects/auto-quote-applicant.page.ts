@@ -40,7 +40,7 @@ export default class AutoQuoteApplicantPage extends AutoQuoteBasePage {
 
   async startQuote(quoteUrl: string) {
     if (!quoteUrl) {
-      throw new Error('The "auto-quote-qa" URL must be configured for this project.');
+      throw new Error("The Auto Quote URL must be configured for this project.");
     }
 
     await this.page.goto(quoteUrl, { waitUntil: "domcontentloaded" });

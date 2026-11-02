@@ -9,6 +9,7 @@ node_modules/
 .env
 /debug
 /logs
+/auto-quote-results/
 allure-results/
 tests-examples/
 example .*

@@ -1,9 +1,11 @@
 import { defineConfig, devices } from "@playwright/test";
 import { baseConfig } from "../playwright.config.ts";
 import { EnvConfig } from "../tests/helpers/config-fixture.ts";
+import { getAutoQuoteEnvironmentConfig } from "../tests/helpers/auto-quote-environment";
 import path from "path";
 
-console.log("--- RUNNING IN TEST ENVIRONMENT ---");
+const autoQuoteEnvironment = getAutoQuoteEnvironmentConfig();
+console.log(`--- RUNNING AUTO QUOTE IN ${autoQuoteEnvironment.environment.toUpperCase()} ---`);
 export default defineConfig<EnvConfig>({
   ...baseConfig, //load all existing config values
   timeout: 300_000,
@@ -21,7 +23,7 @@ export default defineConfig<EnvConfig>({
     envName: "test",
     appUrl: "https://katalon-demo-cura.herokuapp.com/",
     nopCommerceWeb: "https://admin-demo.nopcommerce.com/",
-    "auto-quote-qa": "https://memberapps.qa.acg.aaa.com/auto-quote/auto-quote?p=auto",
+    autoQuoteUrl: autoQuoteEnvironment.url,
     dbConfig: {
       server: "",
       dbname: "",

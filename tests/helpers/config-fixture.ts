@@ -5,7 +5,7 @@ export type EnvConfig = {
     appUrl: string;
     dbConfig: {};
     nopCommerceWeb: string;
-    "auto-quote-qa": string;
+    autoQuoteUrl: string;
 };
 
 export const test = base.extend<EnvConfig>({

@@ -49,6 +49,7 @@ export default class AutoQuoteVehiclePage extends AutoQuoteBasePage {
 
     await this.waitForScreenReady(this.vinInput, 120_000);
     await this.fillAfterLoading(this.vinInput, vin);
+    await expect(this.vinInput).toHaveValue(vin);
     await this.clickAfterLoading(this.findButton);
     await this.waitForScreenReady(this.saveVehicleButton);
     await this.clickAfterLoading(this.saveVehicleButton);

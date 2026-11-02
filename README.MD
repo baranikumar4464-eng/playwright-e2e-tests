@@ -86,6 +86,50 @@ Add these column headers to the first row:
 | First Name | Last Name | DOB | VIN | Address |
 | --- | --- | --- | --- | --- |
 
-`DOB` can be an Excel date or `MM/DD/YYYY`. Each data row must provide all five values. Optional columns are `Test ID`, `Email`, and `Phone`; missing contact values use `AUTO_QUOTE_EMAIL` / `AUTO_QUOTE_PHONE`, then test-safe defaults. Keep workbooks containing real personal data out of source control.
+`DOB` can be an Excel date or `MM/DD/YYYY`. Each data row must provide first name, last name, DOB, VIN, and an address. Instead of an `Address` column, a worksheet may provide `House No`, `Street`, `City`, `State`, `Zip`, `Gender`, `DL Number`, and `DL State`; these driver columns are required by the UAT bind test. When the selected worksheet has no `VIN` column, the first non-empty VIN in the workbook's `VIN` worksheet is used. Optional columns are `Test ID`, `Email`, and `Phone`; missing contact values use `AUTO_QUOTE_EMAIL` / `AUTO_QUOTE_PHONE`, then test-safe defaults. `AUTO_QUOTE_STATE` can limit loaded rows to a state abbreviation. Keep workbooks containing real personal data out of source control.
 
-Run the flow with `npm run auto-quote-and-bind.e2e`. The current journey ends at the pre-quote summary; bind steps can be added as further page objects and steps when those screens are available.
+The Auto Quote environment is selected with `AUTO_QUOTE_ENV` (`qa`, `stg`, `uat`, or `qa1`); it defaults to `qa`. By default, the configured environment is used in `https://memberapps.<environment>.acg.aaa.com`. Set `AUTO_QUOTE_BASE_URL` to override the host, or `AUTO_QUOTE_URL` to override the complete quote URL.
+
+To switch environments, set the value before running the suite:
+
+```powershell
+$env:AUTO_QUOTE_ENV = "stg" # or "uat", "qa1", "qa"
+```
+
+The nine-state bind smoke suite uses each state row in the selected worksheet. It reads the UAT membership ID from the row on the `Memberships` worksheet whose `Note` is `Membership id for UAT`, and reads Discover and checking-account test fixtures from `Card & Checking`. Use the real-MVR `smoke test data` worksheet (not the `_Stub` worksheet):
+
+```powershell
+$env:AUTO_QUOTE_DATA_FILE = "data/auto-quote-test-data-final.xlsx"
+$env:AUTO_QUOTE_WORKSHEET = "smoke test data"
+$env:AUTO_QUOTE_STATE = ""
+$env:AUTO_QUOTE_ENV = "qa"
+npm run auto-quote-smoke
+```
+
+In `tests/e2e/auto-quote-uat-bind.e2e.spec.ts`, `paymentPlanCode` controls the plan: `EFT6` selects monthly EFT, `PAY6` selects monthly direct bill, and `EFT1` selects pay-in-full EFT. `paymentType` independently selects `Credit Card` or `Checking Account`. The test fills the corresponding sandbox fixture and completes the policy, so run it only against the QA/UAT site with test data. The provided test card expiry and CVV are test-only values; keep real payment details out of source control.
+
+Run headed or headless (headless is the default):
+
+```powershell
+npm run auto-quote-smoke
+npm run auto-quote-smoke:headed
+```
+
+Run just one state by setting `AUTO_QUOTE_STATE` to `WI`, `IA`, `MN`, `NE`, `IN`, `MI`, `FL`, `TN`, or `IL`. For example:
+
+```powershell
+$env:AUTO_QUOTE_STATE = "FL"
+npm run auto-quote-smoke:headed
+$env:AUTO_QUOTE_STATE = ""
+```
+
+The nine state tests are parallel-capable. Set the worker count explicitly to control load:
+
+```powershell
+npx playwright test --config=config/test.playwright.config.ts tests/e2e/auto-quote-uat-bind.e2e.spec.ts --workers=2
+npx playwright test --config=config/test.playwright.config.ts tests/e2e/auto-quote-uat-bind.e2e.spec.ts --headed --workers=2
+```
+
+Each case completes a policy using payment test data. Confirm the selected environment is approved for test-policy creation before running the suite; increase workers only if that environment supports concurrent bind transactions. Workbook appends are serialized so parallel tests preserve every policy row.
+
+After the final policy confirmation appears, the test saves a full-page screenshot under `auto-quote-results/screenshots/`, appends the policy number, state, applicant name, coverage plan, payment plan, payment method, and screenshot path to `auto-quote-results/auto-quote-policies.xlsx`, and logs the captured record at INFO level. Existing rows in the workbook are preserved and each completed policy is appended as a new row. The local results folder is git-ignored.

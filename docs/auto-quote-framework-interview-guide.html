@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Playwright Auto Quote Framework — Interview Guide</title>
+  <style>
+    @page { size: A4; margin: 15mm 15mm 17mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #233044; font: 10pt/1.48 "Segoe UI", Arial, sans-serif; }
+    h1, h2, h3 { color: #153c70; margin: 0 0 8px; line-height: 1.2; }
+    h1 { font-size: 30pt; }
+    h2 { font-size: 20pt; border-bottom: 2px solid #dce8f5; padding-bottom: 7px; margin-bottom: 14px; }
+    h3 { font-size: 12pt; margin-top: 12px; }
+    p { margin: 6px 0 9px; }
+    ul, ol { margin: 5px 0 10px 20px; padding: 0; }
+    li { margin: 3px 0; }
+    code { background: #edf3fa; border-radius: 3px; padding: 1px 4px; font: 9pt Consolas, monospace; color: #14365e; }
+    pre { background: #10243b; color: #eef6ff; border-radius: 7px; padding: 10px 12px; font: 8.3pt/1.42 Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+    table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 8.6pt; }
+    th { text-align: left; color: #12355f; background: #eaf2fb; }
+    th, td { padding: 6px 7px; border: 1px solid #cfdae7; vertical-align: top; }
+    .cover { min-height: 255mm; display: flex; flex-direction: column; justify-content: space-between; page-break-after: always; color: white; background: linear-gradient(145deg,#123b70,#0878a6); padding: 24mm 17mm; border-radius: 12px; }
+    .cover h1, .cover h2, .cover p { color: white; border: 0; }
+    .cover .eyebrow { letter-spacing: 2px; font-size: 10pt; font-weight: 700; opacity: .85; }
+    .cover .subtitle { font-size: 16pt; max-width: 145mm; }
+    .cover .tag { background: rgba(255,255,255,.14); padding: 9px 13px; border-radius: 7px; display: inline-block; }
+    .page { page-break-after: always; }
+    .page:last-child { page-break-after: auto; }
+    .kicker { color: #16749a; text-transform: uppercase; letter-spacing: 1.3px; font-weight: 700; font-size: 8pt; margin-bottom: 5px; }
+    .callout { border-left: 4px solid #1683a7; background: #eef7fb; padding: 9px 12px; margin: 9px 0; }
+    .warning { border-left-color: #e1a22c; background: #fff8e9; }
+    .small { color: #52657b; font-size: 8.5pt; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .card { border: 1px solid #d4dfeb; border-radius: 7px; padding: 9px 11px; break-inside: avoid; }
+    .card h3 { margin-top: 0; }
+    .pill { display: inline-block; background: #e9f4f6; color: #155e72; border-radius: 12px; padding: 2px 8px; font-size: 8pt; font-weight: 700; }
+    .diagram { border: 1px solid #d5e0ec; background: #f8fbfe; border-radius: 8px; padding: 8px; margin: 9px 0 12px; }
+    .diagram svg { width: 100%; height: auto; display: block; }
+    .tight td, .tight th { padding: 4px 6px; }
+    .qa { margin: 9px 0; padding: 8px 10px; background: #f4f7fb; border-radius: 6px; }
+    .qa strong { color: #143c70; display: block; margin-bottom: 3px; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .step { border: 1px solid #d4dfeb; border-radius: 6px; padding: 8px; }
+    .step b { display: block; color: #0c6389; margin-bottom: 3px; }
+    .footer-note { margin-top: 10px; border-top: 1px solid #dce5ef; padding-top: 5px; color: #607087; font-size: 8pt; }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <div>
+      <div class="eyebrow">A BEGINNER-FRIENDLY INTERVIEW MANUAL</div>
+      <h1>Playwright Auto Quote Framework</h1>
+      <p class="subtitle">Understand the folders, explain the design, describe the tricky parts, and confidently talk through the nine-state smoke suite.</p>
+    </div>
+    <div class="diagram" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25)">
+      <svg viewBox="0 0 760 170" role="img" aria-label="Test data flows through tests, page objects, Playwright, and the application">
+        <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#ffffff"/></marker></defs>
+        <g fill="#fff" font-family="Arial" text-anchor="middle">
+          <rect x="15" y="46" width="145" height="78" rx="12" fill="#ffffff" fill-opacity=".16" stroke="#fff"/>
+          <text x="87" y="77" font-size="18" font-weight="bold">Excel data</text><text x="87" y="101" font-size="13">state + test inputs</text>
+          <rect x="215" y="46" width="145" height="78" rx="12" fill="#ffffff" fill-opacity=".16" stroke="#fff"/>
+          <text x="287" y="77" font-size="18" font-weight="bold">Test suite</text><text x="287" y="101" font-size="13">business scenario</text>
+          <rect x="415" y="46" width="145" height="78" rx="12" fill="#ffffff" fill-opacity=".16" stroke="#fff"/>
+          <text x="487" y="77" font-size="18" font-weight="bold">Page objects</text><text x="487" y="101" font-size="13">screen actions</text>
+          <rect x="615" y="46" width="130" height="78" rx="12" fill="#ffffff" fill-opacity=".16" stroke="#fff"/>
+          <text x="680" y="77" font-size="18" font-weight="bold">Website</text><text x="680" y="101" font-size="13">QA / STG / UAT</text>
+          <path d="M162 85 H205 M362 85 H405 M562 85 H605" stroke="#fff" stroke-width="3" marker-end="url(#arrow)"/>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <p class="tag">Simple idea: data tells the test what to enter; page objects know how to use the screen.</p>
+      <p class="small" style="color:#e2f1ff">Prepared from the current repository structure · November 2026</p>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="kicker">01 · Big picture</div>
+    <h2>Explain it in one minute</h2>
+    <p><b>Plain-English version:</b> This is a TypeScript and Playwright end-to-end testing framework. A test reads a selected row from Excel, opens the Auto Quote application in a chosen environment, and uses page objects to fill forms and move through the quote. It checks important results, then the bind smoke test can finish with approved test payment data. After policy confirmation, the framework saves a full-page screenshot and adds the policy details to a local Excel results file.</p>
+    <div class="diagram">
+      <svg viewBox="0 0 790 300" role="img" aria-label="Framework layers">
+        <defs><marker id="arr2" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#315c88"/></marker></defs>
+        <g font-family="Arial" text-anchor="middle">
+          <rect x="245" y="12" width="300" height="44" rx="8" fill="#153f71"/><text x="395" y="40" fill="white" font-size="18" font-weight="bold">Smoke / E2E spec</text>
+          <rect x="245" y="84" width="300" height="44" rx="8" fill="#167ba0"/><text x="395" y="112" fill="white" font-size="17">Page objects · one per screen</text>
+          <rect x="245" y="156" width="300" height="44" rx="8" fill="#3e9b9c"/><text x="395" y="184" fill="white" font-size="17">Shared helpers · data, waits, logs</text>
+          <rect x="245" y="228" width="300" height="44" rx="8" fill="#e4edf6" stroke="#b8cadb"/><text x="395" y="256" fill="#233044" font-size="17">Playwright config + browser</text>
+          <path d="M395 58 V78 M395 130 V150 M395 202 V222" stroke="#315c88" stroke-width="3" marker-end="url(#arr2)"/>
+          <rect x="15" y="83" width="170" height="48" rx="8" fill="#fff4d8" stroke="#e5c46e"/><text x="100" y="112" fill="#4a3c20" font-size="15">Excel input workbook</text>
+          <path d="M187 106 H236" stroke="#315c88" stroke-width="2" marker-end="url(#arr2)"/>
+          <rect x="605" y="83" width="170" height="48" rx="8" fill="#e8f4ed" stroke="#90c29f"/><text x="690" y="112" fill="#234932" font-size="15">QA / STG / UAT app</text>
+          <path d="M554 106 H596" stroke="#315c88" stroke-width="2" marker-end="url(#arr2)"/>
+          <rect x="605" y="176" width="170" height="73" rx="8" fill="#f3edf9" stroke="#c5acd9"/><text x="690" y="204" fill="#452f5d" font-size="15">Screenshot +</text><text x="690" y="226" fill="#452f5d" font-size="15">results workbook</text>
+          <path d="M554 179 H580 V211 H596" stroke="#315c88" stroke-width="2" marker-end="url(#arr2)"/>
+        </g>
+      </svg>
+    </div>
+    <h3>Why split the code into layers?</h3>
+    <div class="grid">
+      <div class="card"><h3>Test spec = what should happen</h3><p>Readable business steps: build quote, choose cover, answer questions, pay using test data, verify policy.</p></div>
+      <div class="card"><h3>Page object = how a screen is used</h3><p>Locators and actions for a single page live together. The test does not need to know CSS selectors.</p></div>
+      <div class="card"><h3>Helper = shared supporting work</h3><p>Read spreadsheets, choose environments, write logs, and save policy evidence.</p></div>
+      <div class="card"><h3>Config = how the run behaves</h3><p>Controls browser, timeouts, reporter, environment URL, and concurrency.</p></div>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="kicker">02 · User journey</div>
+    <h2>What does the smoke test do?</h2>
+    <p>The current multi-state suite creates one independent case for each of the nine state rows in the smoke-data workbook.</p>
+    <div class="steps">
+      <div class="step"><b>1 · Quote basics</b>Applicant details, address selection, VIN lookup, driver and discount questions.</div>
+      <div class="step"><b>2 · Choose cover</b>Validate the quote summary and select Advantage.</div>
+      <div class="step"><b>3 · Underwriting</b>Pick the first enabled effective date, answer policy questions, and answer vehicle questions.</div>
+      <div class="step"><b>4 · Bind details</b>Provide license information, validate membership, and confirm paperless / AAADrive choices.</div>
+      <div class="step"><b>5 · Payment plan</b>Select the configured plan code (currently EFT6) and payment type (currently Credit Card).</div>
+      <div class="step"><b>6 · Evidence</b>Confirm a policy was created; capture full-page screenshot and append the record to Excel.</div>
+    </div>
+    <div class="callout warning"><b>Important:</b> This is a bind / purchase test, not a harmless read-only smoke. It submits sandbox payment data and creates a test policy. Run only on an approved non-production environment.</div>
+    <h3>What each state row means</h3>
+    <p>Each row represents applicant test data for one state. The suite maps the test case to the matching <code>State</code> value: WI, IA, MN, NE, IN, MI, FL, TN, or IL. <code>AUTO_QUOTE_STATE</code> narrows the run to one state; blank means all nine.</p>
+    <p>The existing workbook uses real-MVR smoke data for the bind suite. Stub inputs should be used only when the application is configured for stub behavior; otherwise the real-MVR data is needed for downstream rating and bind screens.</p>
+    <h3>State data path</h3>
+    <div class="diagram">
+      <svg viewBox="0 0 760 105" role="img" aria-label="State filter maps workbook row to a state-specific test">
+        <defs><marker id="arr3" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#315c88"/></marker></defs>
+        <g font-family="Arial" text-anchor="middle">
+          <rect x="10" y="22" width="170" height="56" rx="8" fill="#fff4d8" stroke="#e5c46e"/><text x="95" y="45" font-size="15">Smoke-data sheet</text><text x="95" y="65" font-size="12">9 state rows</text>
+          <rect x="220" y="22" width="170" height="56" rx="8" fill="#e8f3fb" stroke="#9abbd8"/><text x="305" y="45" font-size="15">State selection</text><text x="305" y="65" font-size="12">all or one</text>
+          <rect x="430" y="22" width="145" height="56" rx="8" fill="#e8f4ed" stroke="#90c29f"/><text x="502" y="45" font-size="15">Test case</text><text x="502" y="65" font-size="12">one row</text>
+          <rect x="615" y="22" width="135" height="56" rx="8" fill="#f3edf9" stroke="#c5acd9"/><text x="682" y="45" font-size="15">Quote flow</text><text x="682" y="65" font-size="12">same journey</text>
+          <path d="M182 50 H210 M392 50 H420 M577 50 H605" stroke="#315c88" stroke-width="2.5" marker-end="url(#arr3)"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="kicker">03 · Repository map</div>
+    <h2>Folders and important root files</h2>
+    <table>
+      <thead><tr><th>Path</th><th>What it means</th><th>Interview-friendly explanation</th></tr></thead>
+      <tbody>
+        <tr><td><code>tests/e2e/</code></td><td>End-to-end test specifications</td><td>Business scenarios that coordinate page objects.</td></tr>
+        <tr><td><code>tests/page-objects/</code></td><td>Screen-specific interaction classes</td><td>Reusable locators and actions for each screen.</td></tr>
+        <tr><td><code>tests/helpers/</code></td><td>Shared utilities and data loaders</td><td>Code used by tests but not tied to one screen.</td></tr>
+        <tr><td><code>config/</code></td><td>Environment-specific Playwright config</td><td>Overrides common config for a particular test setup.</td></tr>
+        <tr><td><code>data/</code></td><td>Input workbooks and demo test data</td><td>Separates test inputs from test logic. Sensitive files stay untracked.</td></tr>
+        <tr><td><code>data/constants.json</code> / <code>data/test-data.ts</code></td><td>Shared demo constants and test data</td><td>Static inputs for the older learning examples, separate from the Auto Quote workbook.</td></tr>
+        <tr><td><code>tests/demo/</code> / <code>tests/functional/</code></td><td>Playwright learning and functional examples</td><td>Small focused examples for login, forms, data, waits, browser settings, and screenshots; not the nine-state policy suite.</td></tr>
+        <tr><td><code>tests/example.spec.ts</code></td><td>Starter Playwright test</td><td>A basic scaffold, separate from the Auto Quote smoke cases.</td></tr>
+        <tr><td><code>auto-quote-results/</code></td><td>Local policy screenshots and result workbook</td><td>Generated execution evidence; ignored by Git.</td></tr>
+        <tr><td><code>playwright.config.ts</code></td><td>Root/shared Playwright configuration</td><td>Browser defaults, reporters, global hooks and workers.</td></tr>
+        <tr><td><code>package.json</code></td><td>Scripts and dependencies</td><td>One place to install tools and start named test runs.</td></tr>
+        <tr><td><code>package-lock.json</code></td><td>Locked dependency versions</td><td>Makes installs repeatable across machines.</td></tr>
+        <tr><td><code>tsconfig.json</code></td><td>TypeScript compiler settings</td><td>Defines language target, module rules, type checks, and included files.</td></tr>
+        <tr><td><code>.env</code></td><td>Local environment variables</td><td>Holds local settings/secrets; never commit its contents.</td></tr>
+        <tr><td><code>.gitignore</code></td><td>Files Git should not track</td><td>Excludes secrets, generated reports, results, and local outputs.</td></tr>
+        <tr><td><code>README.MD</code></td><td>How-to documentation</td><td>Setup, data expectations, and run commands.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><b>Remember:</b> A locator is Playwright’s way to find an element. A page object wraps those locators in meaningful actions. The test calls the actions in business order.</div>
+    <h3>Runtime results</h3>
+    <p>Playwright writes its HTML report and Allure results separately. The Auto Quote policy result helper also writes an ignored local folder containing a screenshot per policy and an append-only workbook.</p>
+  </section>
+
+  <section class="page">
+    <div class="kicker">04 · Config and environment</div>
+    <h2>How environment setup works</h2>
+    <ol>
+      <li><code>playwright.config.ts</code> loads the root <code>.env</code> using dotenv and sets common browser/reporter behavior.</li>
+      <li><code>config/test.playwright.config.ts</code> imports the base config and Auto Quote environment resolver.</li>
+      <li><code>auto-quote-environment.ts</code> reads <code>AUTO_QUOTE_ENV</code>; default is <code>qa</code>. It builds the quote URL or accepts a full URL override.</li>
+      <li>The test reads <code>autoQuoteUrl</code> from Playwright project settings and passes it into the applicant page object.</li>
+    </ol>
+    <table class="tight">
+      <thead><tr><th>Setting</th><th>Purpose</th><th>Example (no secrets)</th></tr></thead>
+      <tbody>
+        <tr><td><code>AUTO_QUOTE_ENV</code></td><td>Environment name: qa, stg, uat, qa1</td><td><code>qa</code></td></tr>
+        <tr><td><code>AUTO_QUOTE_BASE_URL</code></td><td>Optional host override if naming differs</td><td><code>https://memberapps.example.test</code></td></tr>
+        <tr><td><code>AUTO_QUOTE_URL</code></td><td>Optional complete quote URL override</td><td>Use the environment’s approved quote entry URL.</td></tr>
+        <tr><td><code>AUTO_QUOTE_DATA_FILE</code></td><td>Path to the Excel input workbook</td><td><code>data/auto-quote-test-data-final.xlsx</code></td></tr>
+        <tr><td><code>AUTO_QUOTE_WORKSHEET</code></td><td>Workbook sheet name</td><td><code>smoke test data</code></td></tr>
+        <tr><td><code>AUTO_QUOTE_STATE</code></td><td>Optional state filter; blank runs all</td><td><code>FL</code></td></tr>
+        <tr><td><code>AUTO_QUOTE_EMAIL</code>, <code>AUTO_QUOTE_PHONE</code></td><td>Fallback contact data when a row omits them</td><td>Test-safe values only.</td></tr>
+      </tbody>
+    </table>
+    <pre># PowerShell: use the approved smoke workbook, QA environment, all states
+$env:AUTO_QUOTE_ENV = "qa"
+$env:AUTO_QUOTE_DATA_FILE = "data/auto-quote-test-data-final.xlsx"
+$env:AUTO_QUOTE_WORKSHEET = "smoke test data"
+$env:AUTO_QUOTE_STATE = ""
+npm run auto-quote-smoke</pre>
+    <div class="callout warning"><b>Environment note:</b> The resolver derives the default host pattern from the environment label. Confirm that STG/UAT/QA1 use that exact host pattern in your organization; if not, set <code>AUTO_QUOTE_BASE_URL</code> or <code>AUTO_QUOTE_URL</code>. Do not assume a production environment is safe for policy creation.</div>
+    <p><b>About .env:</b> It is a local file, not framework source code. It may contain credentials for other demo tests. The guide intentionally does not print or reproduce any local values. <code>.gitignore</code> excludes it from commits.</p>
+  </section>
+
+  <section class="page">
+    <div class="kicker">05 · Data-driven testing</div>
+    <h2>How the Excel data driver works</h2>
+    <div class="diagram">
+      <svg viewBox="0 0 760 210" role="img" aria-label="Workbook sheets and their uses">
+        <g font-family="Arial">
+          <rect x="10" y="12" width="270" height="184" rx="10" fill="#fff" stroke="#b9cadd"/>
+          <text x="30" y="42" font-size="18" font-weight="bold" fill="#153f71">Test workbook</text>
+          <rect x="30" y="57" width="230" height="36" rx="6" fill="#eaf3fb"/><text x="42" y="80" font-size="14" fill="#233044">smoke test data → applicant/state</text>
+          <rect x="30" y="101" width="230" height="30" rx="6" fill="#eef7f2"/><text x="42" y="121" font-size="14" fill="#233044">VIN → vehicle lookup</text>
+          <rect x="30" y="139" width="230" height="30" rx="6" fill="#fff5df"/><text x="42" y="159" font-size="14" fill="#233044">Memberships → validation ID</text>
+          <rect x="30" y="177" width="230" height="15" rx="5" fill="#f3edf9"/><text x="42" y="190" font-size="12" fill="#233044">Card & Checking → sandbox payment</text>
+          <path d="M290 105 H350" stroke="#315c88" stroke-width="3"/>
+          <rect x="360" y="57" width="170" height="94" rx="10" fill="#e8f3fb" stroke="#9abbd7"/>
+          <text x="445" y="87" text-anchor="middle" font-size="17" font-weight="bold" fill="#153f71">data helper</text>
+          <text x="445" y="112" text-anchor="middle" font-size="13" fill="#233044">validate + normalize</text>
+          <text x="445" y="133" text-anchor="middle" font-size="13" fill="#233044">returns typed records</text>
+          <path d="M540 105 H596" stroke="#315c88" stroke-width="3"/>
+          <rect x="606" y="57" width="140" height="94" rx="10" fill="#e8f4ed" stroke="#90c29f"/>
+          <text x="676" y="94" text-anchor="middle" font-size="17" font-weight="bold" fill="#234932">state test</text>
+          <text x="676" y="119" text-anchor="middle" font-size="13" fill="#233044">one case per row</text>
+        </g>
+      </svg>
+    </div>
+    <h3>Workbook sheets used by this flow</h3>
+    <ul>
+      <li><b>smoke test data:</b> First/last name, DOB, gender, license state/number, address components, state, ZIP, VIN.</li>
+      <li><b>VIN:</b> fallback VIN if a smoke-data row has no VIN.</li>
+      <li><b>Memberships:</b> selects the row identified as the UAT membership value.</li>
+      <li><b>Card & Checking:</b> approved test fixtures for the selected payment type.</li>
+    </ul>
+    <p>The helper normalizes column names, composes an address when separate address columns are supplied, converts dates into the expected format, filters by state, and fails clearly when required columns/data are missing. It returns a typed object instead of passing raw Excel cells around the test.</p>
+    <h3>Why is that data-driven?</h3>
+    <p>The journey logic is the same; the row changes. The test loop creates one test case per supported state and finds the matching workbook row. To add or change a state, maintain the workbook data and the explicit supported-state list rather than duplicating the whole scenario.</p>
+    <div class="callout"><b>Good interview phrase:</b> “I keep the scenario reusable and move state-specific input into Excel. The loader validates and normalizes it before the UI test starts.”</div>
+  </section>
+
+  <section class="page">
+    <div class="kicker">06 · File-by-file guide</div>
+    <h2>Helpers and configuration files</h2>
+    <table class="tight">
+      <thead><tr><th>File</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>tests/helpers/auto-quote-environment.ts</code></td><td>Validates supported environment names and resolves the quote URL from environment variables.</td></tr>
+        <tr><td><code>tests/helpers/auto-quote-test-data.ts</code></td><td>Reads/validates applicant and payment fixture data from workbook sheets; normalizes state, address, DOB, VIN, ZIP, and license details.</td></tr>
+        <tr><td><code>tests/helpers/auto-quote-policy-results.ts</code></td><td>Takes the final full-page screenshot, appends the policy row to an Excel results workbook, and logs INFO. Uses a lock while writing so parallel tests do not overwrite one another.</td></tr>
+        <tr><td><code>tests/helpers/config-fixture.ts</code></td><td>Defines typed Playwright options such as app URL, Auto Quote URL, and demo app settings.</td></tr>
+        <tr><td><code>tests/helpers/logger.ts</code></td><td>Prints colored LOG/INFO/WARN/ERROR entries and creates Allure test steps.</td></tr>
+        <tr><td><code>tests/helpers/file-helpers.ts</code></td><td>Reads CSV files into row objects for the demo appointment test.</td></tr>
+        <tr><td><code>tests/helpers/global-setup.ts</code></td><td>Runs once before workers; loads .env and conditionally prepares local Allure output.</td></tr>
+        <tr><td><code>tests/helpers/global-teardown.ts</code></td><td>Runs after the suite; can launch Allure for a local run.</td></tr>
+        <tr><td><code>tests/helpers/screenshot-test.ts</code></td><td>Example fixture/proxy that captures screenshots after page actions; separate from the Auto Quote policy screenshot.</td></tr>
+        <tr><td><code>data/constants.json</code> / <code>data/test-data.ts</code></td><td>Static constants and example test inputs for the non-Auto Quote demo suites.</td></tr>
+        <tr><td><code>playwright.config.ts</code></td><td>Shared browser defaults, retries, reporters, screenshots/traces/video, and global setup/teardown.</td></tr>
+        <tr><td><code>config/test.playwright.config.ts</code></td><td>Test configuration layered over the base; sets timeouts and environment-specific application URLs.</td></tr>
+        <tr><td><code>config/dev.playwright.config.ts</code></td><td>Separate development config used by demo tests.</td></tr>
+        <tr><td><code>.env</code></td><td>Local variables read by dotenv. Never share or commit secret values.</td></tr>
+        <tr><td><code>package.json</code> / <code>package-lock.json</code></td><td>Named run scripts and dependency manifest / reproducible dependency lock.</td></tr>
+        <tr><td><code>tsconfig.json</code></td><td>TypeScript compilation target, module behavior, types, strictness, and source inclusion.</td></tr>
+        <tr><td><code>.gitignore</code></td><td>Prevents local secrets, generated reports, and Auto Quote results from being committed.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="page">
+    <div class="kicker">07 · Page objects</div>
+    <h2>Every Auto Quote page object</h2>
+    <p class="small">Each class models one screen or one focused part of the application. The UAT test creates these objects and calls them in the user journey order.</p>
+    <table class="tight">
+      <thead><tr><th>Page object file</th><th>Responsibility</th></tr></thead>
+      <tbody>
+        <tr><td><code>auto-quote-base.page.ts</code></td><td>Shared Auto Quote actions: wait for visible loading to finish, wait for a screen, click/fill/check after loading.</td></tr>
+        <tr><td><code>auto-quote-applicant.page.ts</code></td><td>Start at configured URL and enter applicant contact/DOB details.</td></tr>
+        <tr><td><code>auto-quote-address.page.ts</code></td><td>Enter address, choose autocomplete suggestion, then choose the normalized address.</td></tr>
+        <tr><td><code>auto-quote-vehicle.page.ts</code></td><td>Add vehicle using VIN and wait for vehicle lookup before saving.</td></tr>
+        <tr><td><code>auto-quote-driver-details.page.ts</code></td><td>Answer driver questions and select options such as industry and coverage.</td></tr>
+        <tr><td><code>auto-quote-telematics.page.ts</code></td><td>Choose AAADrive participation and continue.</td></tr>
+        <tr><td><code>auto-quote-discounts.page.ts</code></td><td>Answer AAA/home/insurance discount questions.</td></tr>
+        <tr><td><code>auto-quote-coverage.page.ts</code></td><td>Validate summary, handle quote confirmation/result/retry, choose Advantage or Ultimate.</td></tr>
+        <tr><td><code>auto-quote-policy-details.page.ts</code></td><td>Find earliest enabled effective date and answer seven underwriting questions.</td></tr>
+        <tr><td><code>auto-quote-bind-vehicle.page.ts</code></td><td>Answer bind-stage vehicle qualification questions.</td></tr>
+        <tr><td><code>auto-quote-bind-driver.page.ts</code></td><td>Enter driver-license details and verify contact information.</td></tr>
+        <tr><td><code>auto-quote-selection-review.page.ts</code></td><td>Set preferences/consents; enter membership number, blur to trigger validation, wait for membership confirmation before Continue.</td></tr>
+        <tr><td><code>auto-quote-payment-plan.page.ts</code></td><td>Map EFT6/PAY6/EFT1 to the intended payment plan, ensure the notice consent when applicable.</td></tr>
+        <tr><td><code>auto-quote-review-pay.page.ts</code></td><td>Choose credit card or checking, fill the corresponding test fixture, and verify policy confirmation.</td></tr>
+      </tbody>
+    </table>
+    <h3>Older demo page objects and the generic base page</h3>
+    <table class="tight">
+      <thead><tr><th>File</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>tests/page-objects/basepage.ts</code></td><td>Shared demo actions: navigate, click, fill text, choose dropdown/radio options, and set checkboxes. It logs failures and rethrows them.</td></tr>
+        <tr><td><code>tests/page-objects/make.apt.home.page.ts</code></td><td>CURA demo login page: opens the app, checks the page, signs in, and verifies the appointment screen.</td></tr>
+        <tr><td><code>tests/page-objects/make.apt.form.page.ts</code></td><td>CURA appointment form: selects facility/program, fills visit details, submits, and verifies confirmation. <code>AppointmentData</code> is its typed input shape.</td></tr>
+        <tr><td><code>tests/page-objects/nopCommerce.home.page.ts</code></td><td>nopCommerce demo admin login: fills credentials and verifies navigation to the admin page.</td></tr>
+      </tbody>
+    </table>
+    <p>These older page objects inherit the generic <code>basepage.ts</code>. Auto Quote uses <code>auto-quote-base.page.ts</code> instead because it needs screen-readiness and application-specific loading behavior.</p>
+  </section>
+
+  <section class="page">
+    <div class="kicker">08 · Suites and commands</div>
+    <h2>What are the suite files?</h2>
+    <table class="tight">
+      <thead><tr><th>Spec file</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>tests/e2e/auto-quote-uat-bind.e2e.spec.ts</code></td><td>Current nine-state bind smoke suite; runs one test per state and records final policy evidence.</td></tr>
+        <tr><td><code>tests/e2e/auto-quote-and-bind.e2e.spec.ts</code></td><td>Earlier Auto Quote flow through plan/quote validation; designed around loaded Excel rows.</td></tr>
+        <tr><td><code>tests/e2e/make.apt.e2e.spec.ts</code></td><td>CURA demo login/appointment flow example.</td></tr>
+        <tr><td><code>tests/e2e/make.apt.complete.e2e.spec.ts</code></td><td>CSV-driven CURA booking example with setup and confirmation checks.</td></tr>
+        <tr><td><code>tests/e2e/nopCommerce.e2e.spec.ts</code></td><td>nopCommerce demo login example.</td></tr>
+      </tbody>
+    </table>
+    <p class="small"><b>Other specs:</b> <code>tests/demo/</code> contains focused practice tests (hooks, annotations, timeouts, data-driven examples, cookies, browser devices, and auto-waiting). <code>tests/functional/</code> contains smaller login, inventory, dropdown, appointment, and screenshot checks. They are useful learning examples, but they are not included in the nine-state Auto Quote smoke run.</p>
+    <h3>How to run</h3>
+    <pre># Choose environment + workbook once in PowerShell
+$env:AUTO_QUOTE_ENV = "qa" # qa, stg, uat, qa1
+$env:AUTO_QUOTE_DATA_FILE = "data/auto-quote-test-data-final.xlsx"
+$env:AUTO_QUOTE_WORKSHEET = "smoke test data"
+$env:AUTO_QUOTE_STATE = "" # blank = all nine states
+
+# Headless (default)
+npm run auto-quote-smoke
+
+# Headed
+npm run auto-quote-smoke:headed
+
+# One state only
+$env:AUTO_QUOTE_STATE = "FL"
+npm run auto-quote-smoke:headed
+
+# Parallel (example: up to 2 browser workers)
+$env:AUTO_QUOTE_STATE = ""
+npm run auto-quote-smoke -- --workers=2
+npm run auto-quote-smoke:headed -- --workers=2</pre>
+    <p><b>Headless</b> means the browser runs without a visible window; it is the default. <b>Headed</b> means you can watch the browser. <b>Workers</b> are independent test processes/browsers. The suite marks the state tests parallel-capable, and workbook writes use a file lock.</p>
+    <div class="callout warning"><b>Parallel safely:</b> More workers means more simultaneous quote and bind transactions. Start with one or two. Use only if the target environment supports concurrent test-policy creation.</div>
+    <p><b>package.json</b> scripts are shortcuts. The underlying command is still Playwright CLI. <code>--list</code> is useful to verify test discovery without creating a quote or policy.</p>
+  </section>
+
+  <section class="page">
+    <div class="kicker">09 · Tricky actions</div>
+    <h2>Challenges and how we handled them</h2>
+    <table>
+      <thead><tr><th>Challenge</th><th>Why it was tricky</th><th>Resolution / lesson</th></tr></thead>
+      <tbody>
+        <tr><td>Stub vs. real MVR</td><td>Downstream bind/rating depends on third-party vehicle/driver results.</td><td>Use stub data only when stubbing is enabled; otherwise use the real-MVR smoke row.</td></tr>
+        <tr><td>Address autocomplete</td><td>Typing does not mean the address was accepted.</td><td>Wait for and select the suggestion, then select the normalized address option.</td></tr>
+        <tr><td>Quote generation is asynchronous</td><td>Plan results may appear after a confirmation prompt or service retry.</td><td>Poll for specific outcomes; handle confirmation/failure explicitly instead of fixed sleeps alone.</td></tr>
+        <tr><td>First available date</td><td>Calendar buttons include disabled dates and can cross month boundaries.</td><td>Inspect enabled date buttons, sort by date, choose the earliest; fail clearly if none exist.</td></tr>
+        <tr><td>Membership validation</td><td>Validation runs when focus leaves the membership field.</td><td>Fill, press Tab to blur, wait for “Member since” confirmation, then Continue.</td></tr>
+        <tr><td>Hidden consent checkbox</td><td>Native checkbox is visually hidden; direct interaction did not toggle reliably.</td><td>Click its visible label/control and assert the resulting checked state.</td></tr>
+        <tr><td>Repeated payment input IDs</td><td>Application reuses the same ID for several inputs.</td><td>Scope to payment form and select fields by verified order/count; assert expected form shape first.</td></tr>
+        <tr><td>Sticky header broke full-page screenshot</td><td>Fixed header/progress bar repeated or covered page content in full-page capture.</td><td>During capture only, change fixed elements to static positioning so blue banner and quote number appear at top without covering the page.</td></tr>
+        <tr><td>Parallel Excel writes</td><td>Two tests can read/write the same workbook at once.</td><td>Use a local lock file around append operations; each test adds a row rather than replacing existing rows.</td></tr>
+      </tbody>
+    </table>
+    <h3>Design principle behind these fixes</h3>
+    <p>Prefer waiting for observable UI states and verifying the result. Do not rely on arbitrary sleep durations or assume a click succeeded. When an element is hidden, interact through the visible UI control rather than silently forcing its value.</p>
+  </section>
+
+  <section class="page">
+    <div class="kicker">10 · Interview practice</div>
+    <h2>Easy answers you can say out loud</h2>
+    <div class="qa"><strong>Q: Can you describe your framework?</strong><span>“It is a TypeScript Playwright framework. Tests define business scenarios, page objects own screen interactions, helpers handle data and shared work, and config selects the browser and environment. Our Auto Quote smoke suite is data-driven across nine states.”</span></div>
+    <div class="qa"><strong>Q: How do you keep tests maintainable?</strong><span>“I keep locators and screen actions in page objects. The spec reads like a user journey, and common wait/data/result behavior is shared in helpers.”</span></div>
+    <div class="qa"><strong>Q: How does data-driven execution work?</strong><span>“The workbook has one smoke row per state. The loader validates and normalizes the row. The suite creates one test per supported state, and an optional state filter lets me run just one.”</span></div>
+    <div class="qa"><strong>Q: How do you switch environments?</strong><span>“I set AUTO_QUOTE_ENV to qa, stg, uat, or qa1. The resolver builds the URL. If that environment uses a different host, I override the base URL or the complete quote URL.”</span></div>
+    <div class="qa"><strong>Q: How do you reduce flaky tests?</strong><span>“I wait for a meaningful screen or loading state, use accessible role/text locators where possible, and assert state changes after interactions. For dynamic quote results I poll for success or a known failure instead of assuming timing.”</span></div>
+    <div class="qa"><strong>Q: What was one difficult issue?</strong><span>“Membership validation required focus to leave the field. Filling and immediately clicking Continue was not enough. I blurred the field with Tab, waited for the membership confirmation, and only then continued.”</span></div>
+    <div class="qa"><strong>Q: How do you run it in parallel?</strong><span>“The state tests are parallel-capable. I choose a worker count with Playwright, starting small because each case creates a test policy. We serialize result workbook writes with a lock.”</span></div>
+    <div class="qa"><strong>Q: What evidence do you save?</strong><span>“After policy confirmation, the test saves a full-page screenshot, appends the policy/state/name/plan/payment details to a local workbook, and prints an INFO log. That results directory is excluded from Git.”</span></div>
+    <div class="callout"><b>Be honest about scope:</b> Explain that this suite creates test policies. Say which environment and test data you used, and distinguish UI automation from production transactions.</div>
+  </section>
+
+  <section class="page">
+    <div class="kicker">11 · Quick reference</div>
+    <h2>Remember these five things</h2>
+    <ol>
+      <li><b>Spec = scenario.</b> It coordinates steps; keep low-level selectors out of it.</li>
+      <li><b>Page object = screen.</b> Keep reusable actions next to the screen they operate.</li>
+      <li><b>Helper = shared service.</b> Workbook parsing, environment resolution, logging, and result capture are helpers.</li>
+      <li><b>Config = run settings.</b> Select environment, browser, reporters, timeouts, and worker count here or from CLI/env vars.</li>
+      <li><b>Evidence = trust.</b> Assert important results and save screenshot/data without exposing secrets.</li>
+    </ol>
+    <h3>One last 30-second pitch</h3>
+    <div class="callout">
+      “I built a layered Playwright framework in TypeScript. Our Auto Quote suite uses an Excel data driver for nine state scenarios and environment variables to target QA, STG, UAT, or QA1. Page objects separate each screen’s interactions from the test flow. We handle dynamic waits, address suggestions, effective-date selection, membership blur validation, and custom payment controls explicitly. On success we verify the policy, capture a full-page screenshot, append a results row, and log an INFO summary. Because this test binds policies, we run it only against an approved test environment and control parallel workers.”
+    </div>
+    <h3>Before you execute</h3>
+    <ul>
+      <li>Confirm environment and host are correct.</li>
+      <li>Confirm workbook and worksheet are correct; select real-MVR or stub data according to application configuration.</li>
+      <li>Run <code>--list</code> first to verify the intended state cases.</li>
+      <li>Start with one worker and approved sandbox fixtures.</li>
+      <li>Never put real personal/payment data or .env values in a commit, report, or interview document.</li>
+    </ul>
+    <p class="footer-note">Companion source: <code>docs/auto-quote-framework-interview-guide.html</code>. The guide describes the repository as inspected on 2026-11-01; update it if the framework changes.</p>
+  </section>
+</body>
+</html>

@@ -1,6 +1,16 @@
 import { expect, type Page } from "@playwright/test";
 import AutoQuoteBasePage from "./auto-quote-base.page";
 
+type YesNo = "Yes" | "No";
+
+export type AutoQuoteDriverAnswers = {
+  gender?: "Male" | "Female";
+  maritalStatus?: "Single" | "Married" | "Widowed";
+  defensiveCourse?: YesNo;
+  currentlyInsured?: YesNo;
+  incidentsLastFiveYears?: YesNo;
+};
+
 export default class AutoQuoteDriverDetailsPage extends AutoQuoteBasePage {
   constructor(page: Page) {
     super(page);
@@ -40,10 +50,27 @@ export default class AutoQuoteDriverDetailsPage extends AutoQuoteBasePage {
     }
   }
 
-  async completeDriverDetails() {
-    await this.waitForScreenReady(this.page.locator("#gender_primary_driver_Male"));
-    await this.checkAfterLoading(this.page.locator("#gender_primary_driver_Male"));
-    await this.checkAfterLoading(this.page.locator("#maritalStatus_primary_driver_Single"));
+  private async selectYesNoRadio(yesIndex: number, answer: YesNo) {
+    const radio = this.page.getByRole("radio").nth(yesIndex + (answer === "Yes" ? 0 : 1));
+    await this.checkAfterLoading(radio);
+    await expect(radio).toBeChecked();
+  }
+
+  async completeDriverDetails(answers?: AutoQuoteDriverAnswers) {
+    const radios = this.page.getByRole("radio");
+    await this.waitForScreenReady(radios.first());
+    await expect(radios).toHaveCount(11);
+
+    const gender = answers?.gender ?? "Male";
+    const maritalStatus = answers?.maritalStatus ?? "Single";
+    const genderIndex = gender === "Male" ? 0 : 1;
+    const maritalStatusIndex = ["Single", "Married", "Widowed"].indexOf(maritalStatus) + 2;
+    await this.checkAfterLoading(radios.nth(genderIndex));
+    await this.checkAfterLoading(radios.nth(maritalStatusIndex));
+
+    if (answers?.defensiveCourse) await this.selectYesNoRadio(5, answers.defensiveCourse);
+    if (answers?.currentlyInsured) await this.selectYesNoRadio(7, answers.currentlyInsured);
+    if (answers?.incidentsLastFiveYears) await this.selectYesNoRadio(9, answers.incidentsLastFiveYears);
 
     await this.selectDropdown("Industry", "Information Technology");
     await this.selectDropdown("Education Level", "Graduate Work or Degree");
