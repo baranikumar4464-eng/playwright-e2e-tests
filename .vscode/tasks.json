@@ -1,0 +1,43 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run Auto Quote Manual",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"auto-quote-manual"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run Auto Quote Manual (headless)",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"playwright",
+				"test",
+				"--config=config/test.playwright.config.ts",
+				"tests/e2e/auto-quote-manual.e2e.spec.ts"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run Manual Auto Quote Headed",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"playwright",
+				"test",
+				"--config=config/test.playwright.config.ts",
+				"tests/e2e/auto-quote-manual.e2e.spec.ts",
+				"--headed"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}

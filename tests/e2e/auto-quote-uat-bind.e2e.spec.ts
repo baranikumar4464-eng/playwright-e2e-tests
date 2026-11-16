@@ -120,7 +120,6 @@ test.describe("Auto Quote multi-state smoke suite", () => {
         await driverDetailsPage.completeDriverDetails({
           gender: data.gender,
           maritalStatus: "Married",
-          defensiveCourse: "No",
           currentlyInsured: "Yes",
           incidentsLastFiveYears: "No",
         });

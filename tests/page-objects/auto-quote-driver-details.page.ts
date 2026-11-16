@@ -6,7 +6,6 @@ type YesNo = "Yes" | "No";
 export type AutoQuoteDriverAnswers = {
   gender?: "Male" | "Female";
   maritalStatus?: "Single" | "Married" | "Widowed";
-  defensiveCourse?: YesNo;
   currentlyInsured?: YesNo;
   incidentsLastFiveYears?: YesNo;
 };
@@ -30,6 +29,7 @@ export default class AutoQuoteDriverDetailsPage extends AutoQuoteBasePage {
   private async selectDropdown(label: string, option: string) {
     const dropdown = this.dropdown(label);
     await expect(dropdown).toHaveCount(1);
+    await dropdown.evaluate((element) => element.scrollIntoView({ block: "start", inline: "nearest" }));
 
     const optionLocator = this.page.getByRole("option", { name: option, exact: true });
     const tagName = await dropdown.evaluate((element) => element.tagName);
@@ -59,7 +59,7 @@ export default class AutoQuoteDriverDetailsPage extends AutoQuoteBasePage {
   async completeDriverDetails(answers?: AutoQuoteDriverAnswers) {
     const radios = this.page.getByRole("radio");
     await this.waitForScreenReady(radios.first());
-    await expect(radios).toHaveCount(11);
+    await expect(radios).toHaveCount(9);
 
     const gender = answers?.gender ?? "Male";
     const maritalStatus = answers?.maritalStatus ?? "Single";
@@ -68,9 +68,8 @@ export default class AutoQuoteDriverDetailsPage extends AutoQuoteBasePage {
     await this.checkAfterLoading(radios.nth(genderIndex));
     await this.checkAfterLoading(radios.nth(maritalStatusIndex));
 
-    if (answers?.defensiveCourse) await this.selectYesNoRadio(5, answers.defensiveCourse);
-    if (answers?.currentlyInsured) await this.selectYesNoRadio(7, answers.currentlyInsured);
-    if (answers?.incidentsLastFiveYears) await this.selectYesNoRadio(9, answers.incidentsLastFiveYears);
+    if (answers?.currentlyInsured) await this.selectYesNoRadio(5, answers.currentlyInsured);
+    if (answers?.incidentsLastFiveYears) await this.selectYesNoRadio(7, answers.incidentsLastFiveYears);
 
     await this.selectDropdown("Industry", "Information Technology");
     await this.selectDropdown("Education Level", "Graduate Work or Degree");

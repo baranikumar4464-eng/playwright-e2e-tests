@@ -11,7 +11,32 @@ export default class AutoQuoteDiscountsPage extends AutoQuoteBasePage {
   }
 
   async completeDiscountQuestions() {
-    await this.waitForScreenReady(this.page.getByRole("heading", { name: "You may be eligible for" }));
+    const continueWithAutoButton = this.page.getByRole("button", {
+      name: "Continue with just auto",
+      exact: true,
+    });
+    const discountsHeading = this.page.getByRole("heading", { name: "You may be eligible for" });
+    let initialScreen: "bundle" | "discounts" | "loading" = "loading";
+
+    await expect
+      .poll(
+        async () => {
+          if (await continueWithAutoButton.isVisible()) {
+            initialScreen = "bundle";
+          } else if (await discountsHeading.isVisible()) {
+            initialScreen = "discounts";
+          }
+          return initialScreen !== "loading";
+        },
+        { timeout: 45_000, intervals: [500, 1_000, 2_000] },
+      )
+      .toBe(true);
+
+    if (initialScreen === "bundle") {
+      await this.clickAfterLoading(continueWithAutoButton);
+    }
+
+    await this.waitForScreenReady(discountsHeading);
     const membershipYear = this.page.getByRole("combobox", {
       name: "What year did you become a AAA Member?",
       exact: true,
@@ -19,7 +44,7 @@ export default class AutoQuoteDiscountsPage extends AutoQuoteBasePage {
     await expect(membershipYear).toContainText(/\d{4}/);
     await this.page.locator("#isAAALifeInsurance").uncheck({ force: true });
     await expect(this.page.locator("#isAAALifeInsurance")).not.toBeChecked();
-    await expect(this.page.getByText("Do you own a home, condo or")).toBeVisible();
+    await expect(this.page.getByText(/Do you own a home.*condo/i)).toBeVisible();
     await this.clickAfterLoading(this.page.getByText("Home", { exact: true }));
     await expect(this.page.locator("#isHome")).toBeChecked();
 
