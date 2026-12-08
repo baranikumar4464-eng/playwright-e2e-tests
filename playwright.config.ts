@@ -62,6 +62,8 @@ export const baseConfig = defineConfig({
 
     /* Ignore HTTPS errors */
     ignoreHTTPSErrors: true,
+    /* Ignore headed in CI */
+    headless: !!process.env.CI,
 
     /* Collect trace when retrying the failed test */
     trace: "on-first-retry",

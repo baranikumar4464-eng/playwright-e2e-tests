@@ -20,7 +20,7 @@ test("Should login successfully", async ({ page }, testInfo) => {
 
   //Assert a text
   await expect(page.locator("//h4")).toHaveText("CURA Healthcare Service");
-  await log("info", "CI setup successful");
+  await log("info", "CI setup successful now");
   // await page.close();
 });
 
