@@ -3,7 +3,7 @@
 import { test, expect } from "@playwright/test";
 import { log } from "../helpers/logger";
 
-test.only("Should login successfully", async ({ page }, testInfo) => {
+test("Should login successfully", async ({ page }, testInfo) => {
   // console.log(`>>config details..> ${JSON.stringify(testInfo.config)}`);
   //launch the url and assert the title and header
   await page.goto("https://katalon-demo-cura.herokuapp.com/");
