@@ -10,8 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       RUNNER: ${{ secrets.RUNNER }}
-      TEST_USER_NAME: ${{ secrets.TEST_USER_NAME }}
-      TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
+      TEST_USERNAME_CURA: ${{ secrets.TEST_USERNAME_CURA }}
+      TEST_PASSWORD_CURA: ${{ secrets.TEST_PASSWORD_CURA }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
