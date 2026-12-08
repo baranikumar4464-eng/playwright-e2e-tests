@@ -1,6 +1,7 @@
 //https://katalon-demo-cura.herokuapp.com/
 
 import { test, expect } from "@playwright/test";
+import { log } from "../helpers/logger";
 
 test.only("Should login successfully", async ({ page }, testInfo) => {
   // console.log(`>>config details..> ${JSON.stringify(testInfo.config)}`);
@@ -19,6 +20,7 @@ test.only("Should login successfully", async ({ page }, testInfo) => {
 
   //Assert a text
   await expect(page.locator("//h4")).toHaveText("CURA Healthcare Service");
+  await log("info", "CI successful");
   // await page.close();
 });
 
@@ -43,5 +45,6 @@ test("Should prevent login successfully", async ({ page }) => {
   await page.getByLabel("Username").fill("John Doe");
   await page.getByLabel("Password").fill("ThisIsNotAPassword");
   await page.getByRole("button", { name: "Login" }).click();
+  await log("warn", "CI perfectly working");
   await page.close();
 });
