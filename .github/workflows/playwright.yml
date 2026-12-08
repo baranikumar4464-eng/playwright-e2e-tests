@@ -22,7 +22,7 @@ jobs:
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps
       - name: Run Playwright tests
-        run: npm run demo:make.apt-passwordhandle
+        run: npm run ci-make.apt-passwordhandle
       - uses: actions/upload-artifact@v6
         if: ${{ !cancelled() }}
         with:
